@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book Reader</title>
+<meta name="claude:search" content="A book reader for your own PDF, EPUB and DOCX files. Open a file and read it as pages of a book, turning them with arrows, keys or swipes. It has day and night modes, text size controls and a chapter list.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <label class="btn">Open file<input id="file" type="file" accept=".pdf,.epub,.docx"></label>
+  <span id="title">Book Reader</span>
+  <select id="chapters" aria-label="Chapter" hidden></select>
+  <button id="smaller" aria-label="Smaller text" hidden>A−</button>
+  <button id="bigger" aria-label="Larger text" hidden>A+</button>
+  <button id="mode">Night</button>
+</header>
+
+<main id="main">
+  <div id="drop">
+    <h1>Open a book</h1>
+    <p>Drop a PDF, EPUB or DOCX file here, or use <b>Open file</b>. Your file stays on your device.</p>
+    <p id="msg" role="status"></p>
+    <button id="sample">Try a sample</button>
+  </div>
+  <div id="book" hidden>
+    <div id="view"><div id="flow"></div><div id="pdf"></div></div>
+  </div>
+</main>
+
+<footer>
+  <button id="prev" disabled>← Prev</button>
+  <input id="slider" type="range" min="0" max="0" value="0" aria-label="Position in book" disabled>
+  <span id="count"></span>
+  <button id="next" disabled>Next →</button>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
